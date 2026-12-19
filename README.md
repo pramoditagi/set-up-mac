@@ -11,15 +11,16 @@ This guide will walk you through setting up your Mac for software development. W
 5. [Yarn](#step-5-install-yarn)
 6. [MySQL](#step-6-install-mysql)
 7. [MySQL Workbench](#step-7-install-mysql-workbench)
-8. [Ruby Version Manager](#step-8-install-rvm-ruby-version-manager)
-9. [Ruby](#step-9-install-ruby)
-10. [Rails](#step-10-install-rails)
-11. [Visual Studio Code](#step-11-install-visual-studio-code)
-12. [Branch name and PWD in Terminal](#step-12-show-branch-name-and-present-working-directory-in-terminal)
-13. [Java](#step-13-install-java)
-14. [Notion](#step-14-install-notion)
-15. [SourceTree](#step-15-install-sourcetree)
-16. [Additional Resources](#additional-resources)
+8. [DBeaver](#step-8-install-dbeaver)
+9. [Ruby Version Manager](#step-9-install-rvm-ruby-version-manager)
+10. [Ruby](#step-10-install-ruby)
+11. [Rails](#step-11-install-rails)
+12. [Visual Studio Code](#step-12-install-visual-studio-code)
+13. [Branch name and PWD in Terminal](#step-13-show-branch-name-and-present-working-directory-in-terminal)
+14. [Java](#step-14-install-java)
+15. [Notion](#step-15-install-notion)
+16. [SourceTree](#step-16-install-sourcetree)
+17. [Additional Resources](#additional-resources)
 
 ## Step 1: Install Xcode Command Line Tools
 
@@ -145,7 +146,69 @@ brew install --cask mysqlworkbench
 
 Once the installation gets successful, open the MySQL Workbench application and set up database name, port, user and password etc.
 
-## Step 8: Install RVM (Ruby Version Manager)
+## Step 8: Install DBeaver
+
+DBeaver is a universal database management tool that provides a graphical user interface (GUI) to connect, manage, query, and explore different databases.
+
+Unlike MySQL Workbench, which is primarily designed for MySQL, DBeaver supports multiple database systems through a single application.
+
+Some of the databases supported by DBeaver include:
+
+- MySQL
+- PostgreSQL
+- SQLite
+- Oracle
+- Microsoft SQL Server
+- MariaDB
+- MongoDB
+
+### Install DBeaver using Homebrew
+
+To install DBeaver Community Edition, open Terminal and run the following command:
+
+```bash
+brew install --cask dbeaver-community
+```
+
+Once the installation is complete, you can launch DBeaver using the following command:
+
+```bash
+open -a DBeaver
+```
+
+Alternatively, you can open DBeaver from the Applications folder or using Spotlight Search (`⌘ + Space`).
+
+### Connect to a Database
+
+Once DBeaver is opened:
+
+1. Click on **New Database Connection**.
+2. Select the database you want to connect to (MySQL, PostgreSQL, SQLite, etc.).
+3. Enter the required connection details:
+   - Host: `localhost` (for a locally running database)
+   - Port: Database-specific port (e.g., MySQL: `3306`, PostgreSQL: `5432`)
+   - Database: Your database name
+   - Username: Your database username
+   - Password: Your database password
+4. Click on **Test Connection** to verify the connection.
+5. If prompted, allow DBeaver to download the required database driver.
+6. Click **Finish** to establish the connection.
+
+### Verify Database Connection
+
+Once connected successfully, you can:
+
+- Browse databases, schemas, and tables.
+- Write and execute SQL queries.
+- Insert, update, and delete records.
+- View table structures and relationships.
+- Import and export database data.
+
+**Note:** DBeaver is a database client, not a database server. You still need to install and run the respective database server (MySQL, PostgreSQL, etc.) separately if you want to host databases locally.
+
+You can use DBeaver to manage multiple database connections from one application without installing a separate GUI tool for each database.
+
+## Step 9: Install RVM (Ruby Version Manager)
 
 RVM is the Ruby Version Manager, a package manager to manage ruby versions in the system.
 
@@ -192,7 +255,7 @@ You can check list of known versions of ruby (ruby, jruby, mruby etc.) by runnin
 rvm list known
 ```
 
-## Step 9: Install Ruby
+## Step 10: Install Ruby
 
 Ruby is an interpreted, high-level, general-purpose programming language. We are installing Ruby as we will be working on building Ruby projects.
 
@@ -258,7 +321,7 @@ rvm use ruby-{specify-the-version}
 
 Now, we have installed ruby version in the system.
 
-## Step 10: Install Rails
+## Step 11: Install Rails
 
 Rails is a web application development framework written in the Ruby programming language. It is designed to make programming web applications easier by making assumptions about what every developer needs to get started. It allows you to write less code while accomplishing more than many other languages and frameworks.
 
@@ -306,7 +369,7 @@ rails -v
 
 Now, we are good for ruby on rails development and build projects on them.
 
-## Step 11: Install Visual Studio Code
+## Step 12: Install Visual Studio Code
 
 Visual Studio Code (VS Code) is a popular code editor developed by Microsoft. It's lightweight, extensible, and great for web development. Download and install VS Code from the official website: [Visual Studio Code](https://code.visualstudio.com/) or install it using Homebrew using below command.
 
@@ -322,7 +385,7 @@ Once the installation is complete, run the below command to verify if VS Code is
 code .
 ```
 
-## Step 12: Show branch name and present working directory in Terminal
+## Step 13: Show branch name and present working directory in Terminal
 
 Sometimes we might need to know on which branch we are working upon and what is the current directory where we are committing the changes.
 
@@ -355,7 +418,7 @@ export PROMPT='${COLOR_USR}%n@%M ${COLOR_DIR}%d ${COLOR_GIT}$(parse_git_branch)$
 
 Once the code is saved in the file, just simply restart the Terminal. Voila! branch name and current directory will be visible in Terminal.
 
-## Step 13: Install Java
+## Step 14: Install Java
 
 Java is a high-level, object-oriented programming language known for its portability, security, and performance. It follows the "write once, run anywhere" (WORA) principle, allowing applications to run on any platform with a Java Virtual Machine (JVM). Java is widely used for developing web applications, enterprise software, mobile apps, and more.
 
@@ -382,7 +445,7 @@ To check the JShell version, run:
 jshell -version
 ```
 
-## Step 14: Install Notion
+## Step 15: Install Notion
 
 Notion is a popular note-taking and project management tool that allows you to create, organize, and share your ideas and work. It is a versatile tool that can be used for various purposes such as taking notes, creating to-do lists, managing projects, and more.
 
@@ -392,7 +455,7 @@ To install Notion, we can use Homebrew. Run the following command to install Not
 brew install --cask notion
 ```
 
-## Step 15: Install SourceTree
+## Step 16: Install SourceTree
 
 SourceTree is a free Git GUI client from Atlassian that simplifies working with Git repositories. It provides a visual interface for common Git operations such as cloning repositories, creating branches, committing changes, resolving merge conflicts, and viewing commit history, making it a great tool for both beginners and experienced developers.
 
@@ -411,6 +474,7 @@ Once the installation is complete, you can launch SourceTree from the Applicatio
 - [Yarn Documentation](https://classic.yarnpkg.com/lang/en/docs/)
 - [MySQL Documentation](https://dev.mysql.com/doc/)
 - [MySQL Workbench Documentation](https://dev.mysql.com/doc/workbench/en/)
+- [DBeaver](https://dbeaver.com/docs/)
 - [Ruby Version Manager](https://rvm.io/)
 - [Ruby](https://www.ruby-lang.org/en/documentation/)
 - [Rails](https://guides.rubyonrails.org/getting_started.html)
